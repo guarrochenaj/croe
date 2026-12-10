@@ -2,7 +2,10 @@ async function loadSidebar() {
   const container = document.getElementById("sidebar-container");
   if (!container) return;
 
-  const response = await fetch("components/sidebar.html");
+const isInPages = window.location.pathname.includes("/pages/");
+const basePath = isInPages ? "../" : "";
+
+const response = await fetch(`${basePath}components/sidebar.html`);
   if (!response.ok) {
     container.innerHTML = '<p class="p-3 text-danger">No se pudo cargar el menú.</p>';
     return;
